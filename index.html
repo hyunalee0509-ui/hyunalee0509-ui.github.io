@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="description" content="FPGA/SoC HW 엔지니어 자기소개와 다섯 개의 가상 사례: 요구사항, 보드 설계, RTL, Bring-up, 통합 검증.">
+  <title>Engineering Portfolio — FPGA / SoC Engineering</title>
+  <script>try{if(localStorage.getItem('fpga-portfolio-theme')==='light')document.documentElement.classList.add('theme-light')}catch(_){}</script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <style>
+    :root{
+      --bg:#ffffff;--surface:#f4f4f2;--surface2:#e9e8e4;--field:#05070a;--field2:#0f141c;--warm:#e3e1dc;
+      --ink:#1f2b4d;--text:#1f2b4d;--muted:#525a6e;--accent:#f7941d;--accent-ink:#1f2b4d;
+      --cyan:#0b5cad;--green:#17804f;--amber:#a85600;--red:#b3261e;--line:#d9d8d3;
+      --display:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;
+      --sans:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;
+      --mono:var(--sans);
+      --step-small:clamp(.875rem,.85rem + .1vw,.9375rem);--step-body:clamp(1.0625rem,1rem + .25vw,1.1875rem);
+      --step-lead:clamp(1.25rem,1.1rem + .7vw,1.625rem);--step-head:clamp(1.9rem,1.3rem + 2vw,2.9rem);
+      --m:clamp(16px,2.2vw,32px)
+    }
+    /* scope screens: the oscilloscope panels keep the bright phosphor colours the inline SVG and waveform script were drawn in */
+    .hero-visual,.arch-grid>.panel:first-child,.wave-panel,.project-art,.case-art,.about-portrait{--text:#eef2f7;--muted:#9aa6b8;--cyan:#54d9f5;--green:#74e6ad;--amber:#f4be65;--red:#ff7d89;--line:#1c2532;background:var(--field);color:var(--text)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:var(--step-body);line-height:1.55;-webkit-font-smoothing:antialiased}
+    button,input{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}
+    a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+    ::selection{background:var(--accent);color:var(--accent-ink)}
+    [hidden]{display:none!important}
+    .skip{position:absolute;top:-100px;left:12px;z-index:40;background:var(--accent);color:var(--accent-ink);padding:.5rem 1rem}.skip:focus{top:12px}
+    .wrap{max-width:1440px;margin:0 auto;padding:0 var(--m)}
+    .muted{color:var(--muted)}.cyan{color:var(--cyan)}.green{color:var(--green)}.amber{color:var(--amber)}.red{color:var(--red)}
+    .mono{font-family:var(--sans);font-variant-numeric:tabular-nums}
+    .eyebrow,.section-index,.metric-label,.tag{font-family:var(--sans);font-size:var(--step-small);font-weight:500;color:var(--muted);letter-spacing:0}
+    h1,h2{font-family:var(--display);font-weight:700;letter-spacing:-.03em;line-height:1.15;text-wrap:balance}
+    h3{font-family:var(--sans);font-weight:600;letter-spacing:0;line-height:1.25;text-wrap:balance}
+
+    /* bar */
+    .topbar{position:sticky;top:0;z-index:30;background:var(--bg)}
+    .nav{min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{font:600 15px var(--sans);white-space:nowrap;display:flex;align-items:center}
+    .brand-mark{display:inline-grid;place-items:center;width:30px;height:30px;margin-right:10px;background:var(--ink);color:var(--bg);font:700 16px var(--display)}
+    .nav-links{display:flex;gap:28px;font:500 15px var(--sans)}
+    .nav-links a{padding:4px 0;transition:color .2s}.nav-links a:hover{color:var(--amber)}.topbar .site-nav a[aria-current=page]{box-shadow:inset 0 -3px 0 var(--accent)}
+    .nav-status{display:flex;align-items:center;gap:9px;font:500 var(--step-small) var(--sans);color:var(--muted)}
+    .dot{width:8px;height:8px;background:var(--green);border-radius:50%}
+    .route-view{min-height:55vh}
+    .route-breadcrumb{background:var(--surface)}
+    .crumb-inner{min-height:48px;display:flex;gap:12px;align-items:center;color:var(--muted);font-size:var(--step-small)}
+    .crumb-inner a{color:var(--ink);font-weight:600}.crumb-inner a:hover{color:var(--amber)}
+
+    /* buttons: one shape, square */
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:0 22px;border:0;border-radius:0;background:var(--surface);color:var(--ink);font:600 16px var(--sans);transition:background .2s,transform .15s}
+    .btn:hover{background:var(--surface2)}.btn:active{transform:translateY(1px)}
+    .btn.primary{background:var(--ink);color:var(--bg)}.btn.primary:hover{background:var(--accent);color:var(--accent-ink)}
+
+    /* home / intro: words only */
+    .about-hero{padding:clamp(56px,10vh,120px) 0 clamp(64px,10vh,120px);background:var(--bg)}
+    .about-grid{display:grid;grid-template-columns:1fr;gap:clamp(32px,5vw,80px);align-items:end}
+    .about-hero h1{font-size:clamp(2.4rem,1.6rem + 3.4vw,4.4rem);margin:20px 0 32px;animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+    .about-hero h1 .cyan{color:var(--ink)}
+    .about-hero p{font-size:var(--step-body);line-height:1.65;max-width:46ch;margin:0 0 18px}
+    .home-intro-sub{font-size:var(--step-body)!important;color:var(--muted)}
+    .home-actions,.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin:32px 0 28px}
+    .home-demo-note{font-size:var(--step-small)!important;color:var(--muted);max-width:56ch!important;background:var(--surface);padding:12px 16px}
+    .about-portrait{aspect-ratio:4/3;display:grid;place-items:center;position:relative;overflow:hidden}
+    .about-portrait .symbol{font:800 clamp(3.5rem,7vw,6rem) var(--display);color:var(--accent);line-height:1;letter-spacing:-.03em}
+    .about-portrait .caption{position:absolute;left:20px;bottom:18px;font-size:var(--step-small);color:var(--muted)}
+
+    .intro-focus{background:var(--field);color:#eef2f7;padding:clamp(80px,12vw,160px) 0;--muted:#9aa6b8}
+    .intro-focus h2{font-size:var(--step-head);margin:12px 0 48px}
+    .about-capabilities{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,64px);margin:0 0 56px}
+    .capability b{font:500 var(--step-small) var(--sans);color:var(--accent)}
+    .capability h3{font-size:var(--step-lead);margin:12px 0 10px}
+    .capability p{margin:0;color:#c9d1dd}
+    .about-note,.disclaimer{background:var(--surface);color:var(--ink);padding:14px 18px;font-size:var(--step-small);line-height:1.5;max-width:72ch}
+    .intro-focus .about-note{background:var(--field2);color:#c9d1dd}
+    .about-note strong,.disclaimer strong{color:var(--amber);margin-right:8px;font-weight:700}
+    .intro-focus .about-note strong{color:var(--accent)}
+    .disclaimer{display:flex;gap:10px;align-items:flex-start}.disclaimer strong{white-space:nowrap}
+
+    .project-history{padding:clamp(80px,12vw,160px) 0;background:var(--warm)}
+    .history-heading,.home-heading{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:48px}
+    .history-heading h2,.home-heading h2{font-size:var(--step-head);margin:12px 0 0}
+    .history-heading p,.home-heading p{margin:0;max-width:38ch;color:var(--ink)}
+    .history-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+    .history-list a{display:flex;flex-direction:column;min-height:260px;padding:24px;background:var(--bg);transition:background .2s,transform .2s}
+    .history-list a:hover{background:var(--ink);color:var(--bg);transform:translateY(-4px)}
+    .history-year{font:700 1.05rem var(--display);color:var(--amber);line-height:1}.history-list a:hover .history-year{color:var(--accent)}
+    .history-list h3{font-size:1.25rem;margin:14px 0 8px}
+    .history-list p{margin:0;font-size:var(--step-body);opacity:.85}
+    .history-link{margin-top:auto;padding-top:16px;font-weight:600;font-size:var(--step-small)}
+    .history-note{margin:20px 0 0;font-size:var(--step-small);color:var(--muted)}
+
+    .home-section{padding:clamp(80px,12vw,160px) 0}
+    .project-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(16px,2vw,28px)}
+    .project-card{display:flex;flex-direction:column;background:var(--surface);transition:transform .25s,background .2s}
+    .project-card:hover{transform:translateY(-6px);background:var(--surface2)}
+    .project-art{height:clamp(200px,20vw,280px);overflow:hidden}.project-art svg{width:100%;height:100%;display:block;transition:transform .6s}
+    .project-card:hover .project-art svg{transform:scale(1.04)}
+    .project-card-body{padding:28px;display:flex;flex-direction:column;flex:1}
+    .project-card-top{display:flex;justify-content:space-between;font-size:var(--step-small);color:var(--muted)}.project-card-top b{color:var(--ink)}
+    .project-card h3{font:700 clamp(1.3rem,1.1rem + .6vw,1.6rem)/1.25 var(--display);margin:14px 0 12px}
+    .project-card p{margin:0 0 24px}
+    .project-card-foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:700;font-size:var(--step-small)}
+    .card-tags{display:flex;gap:6px;flex-wrap:wrap}.card-tags span,.pill{background:var(--bg);padding:5px 10px;font:500 var(--step-small) var(--sans);color:var(--ink)}
+    .about-teaser{display:none}
+
+    /* case study 01 */
+    .hero{padding:clamp(56px,8vw,112px) 0 clamp(48px,6vw,80px)}
+    .hero-grid,.case-hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(32px,5vw,72px);align-items:center}
+    .hero h1,.case-hero h1{font-size:clamp(2.2rem,1.5rem + 2.8vw,3.8rem);margin:16px 0 24px;animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+    .hero h1 span{display:block}
+    .hero-lead,.case-hero p{font-size:var(--step-lead);line-height:1.5;max-width:44ch;margin:0}
+    .hero-visual{position:relative;overflow:hidden}
+    .visual-top{display:flex;justify-content:space-between;padding:16px 20px;font-size:var(--step-small);color:var(--muted)}.visual-top span:last-child{color:var(--green)}
+    .hero-visual svg{display:block;width:100%;height:auto}
+    .visual-bottom{display:grid;grid-template-columns:repeat(3,1fr);background:var(--field2)}
+    .visual-bottom div{padding:16px 20px}.visual-bottom small{display:block;font-size:var(--step-small);color:var(--muted)}
+    .visual-bottom b{font:700 1.25rem var(--display);color:var(--accent)}
+    .stat-strip,.case-specs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-bottom:24px}
+    .stat,.case-specs div{background:var(--surface);padding:24px}
+    .stat strong,.case-specs strong{display:block;font:700 clamp(1.25rem,1.1rem + .5vw,1.6rem)/1.2 var(--display);margin:8px 0 6px;color:var(--ink)}
+    .stat strong.cyan{color:var(--accent)}.stat small,.case-specs small{font-size:var(--step-small);color:var(--muted)}
+    .case-specs small{display:block}
+
+    section.content{padding:clamp(80px,11vw,150px) 0}
+    section.content:nth-of-type(even){background:var(--surface)}
+    .section-top{display:flex;justify-content:space-between;align-items:flex-start;gap:32px;margin-bottom:48px}
+    .section-top h2{font-size:var(--step-head);margin:12px 0 20px}
+    .section-top p{margin:0;max-width:60ch}
+    .section-note{background:var(--ink);color:var(--bg);padding:8px 14px;font:600 var(--step-small) var(--sans);white-space:nowrap}
+    .panel{background:var(--bg)}
+    section.content:nth-of-type(odd) .panel:not(.wave-panel){background:var(--surface)}
+    .arch-grid>.panel:first-child{background:var(--field)!important}
+    .panel-head{padding:18px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:var(--step-small)}
+    .panel-head .mono{color:var(--muted)}
+    .arch-grid{display:grid;grid-template-columns:1.7fr 1fr;gap:clamp(16px,2vw,28px)}
+    .architecture{padding:8px 24px 24px}.architecture svg{display:block;width:100%;height:auto}
+    .detail-stack{display:grid;gap:clamp(16px,2vw,28px)}
+    .detail-card{padding:28px}.detail-card h3{font-size:var(--step-lead);margin:10px 0 14px}
+    .detail-card ul{margin:0;padding-left:20px}.detail-card li+li{margin-top:8px}.detail-card p{margin:0}
+    .pill-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+    .detail-card .pill{background:var(--surface2)}
+
+    .timing-grid{display:grid;gap:clamp(16px,2vw,28px)}
+    .wave-panel{overflow:hidden}.wave-scroll{overflow-x:auto;padding:8px 24px 24px}
+    .wave-svg{width:100%;min-width:920px;height:390px;display:block}
+    .wave-caption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:0 24px 22px;font-size:var(--step-small);color:var(--muted)}
+    .legend{display:flex;gap:18px;flex-wrap:wrap}.legend span{display:flex;align-items:center;gap:8px}.legend i{width:20px;height:4px;background:currentColor;display:inline-block}
+    .timing-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+    .timing-card{padding:24px;background:var(--bg)}
+    .timing-card b{font:700 var(--step-small)/1.4 var(--display);color:var(--accent)}
+    .timing-card h3{font-size:1.2rem;margin:12px 0 8px}.timing-card p{margin:0}
+
+    .sim-layout{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(16px,2vw,28px)}
+    .control-panel,.sim-state{padding:clamp(22px,2.4vw,36px)}
+    .control-top{display:flex;justify-content:space-between;align-items:start}
+    .cycle-big{font:800 clamp(3rem,2rem + 3vw,4.5rem)/1 var(--display);letter-spacing:-.04em;margin:12px 0 8px;color:var(--ink)}
+    .cycle-big span{font-size:.3em;color:var(--muted)}
+    .status-badge{font:700 var(--step-small) var(--sans);padding:6px 12px}
+    .status-badge.flow{background:var(--green);color:#fff}.status-badge.stall{background:var(--accent);color:var(--accent-ink)}
+    .slider-label{display:flex;justify-content:space-between;margin:28px 0 10px}.slider-label strong{color:var(--ink)}
+    input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
+    .ticks{display:flex;justify-content:space-between;font-size:var(--step-small);color:var(--muted);margin-top:4px}
+    .transport{display:flex;gap:6px;margin:28px 0}
+    .transport button{height:48px;padding:0 18px;border:0;background:var(--bg);color:var(--ink);font:600 15px var(--sans);transition:background .2s}
+    .transport button:hover{background:var(--surface2)}.transport button:disabled{opacity:.4;cursor:not-allowed}
+    .transport .play{background:var(--ink);color:var(--bg);min-width:96px}.transport .play:hover{background:var(--accent);color:var(--accent-ink)}
+    .control-help{font-size:var(--step-small);color:var(--muted);margin:0}
+    .cycle-list{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin-top:20px}
+    .cycle-btn{border:0;background:var(--bg);color:var(--ink);padding:10px 0;font:600 14px var(--sans);transition:background .2s}
+    .cycle-btn:hover{background:var(--surface2)}.cycle-btn.active{background:var(--ink);color:var(--bg)}
+    .cycle-btn.stalled{box-shadow:inset 0 -4px 0 var(--accent)}
+    .state-banner{background:var(--bg);padding:16px 18px;min-height:76px;box-shadow:inset 4px 0 0 var(--green)}
+    .state-banner.stall{box-shadow:inset 4px 0 0 var(--accent)}
+    .flow-view{display:grid;grid-template-columns:1fr 32px 1.1fr 32px 1fr;align-items:center;gap:6px;margin:24px 0}
+    .flow-box{background:var(--bg);min-height:140px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;transition:background .25s,color .25s}
+    .flow-box.focus{background:var(--ink);color:var(--bg)}.flow-box.focus b{color:var(--bg)}
+    .flow-box.hold{background:var(--accent);color:var(--accent-ink)}.flow-box.hold b{color:var(--accent-ink)}
+    .flow-box small{font-size:13px;opacity:.75}.flow-box b{font:700 clamp(1.3rem,1rem + 1vw,1.7rem)/1.1 var(--display);color:var(--ink);overflow-wrap:anywhere}
+    .flow-box span{font-size:var(--step-small)}
+    .flow-arrow{text-align:center;font-size:1.5rem;color:var(--ink)}.flow-arrow.disabled{color:#b8bcc6}
+    .signal-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+    .signal{background:var(--bg);padding:12px}.signal-name{display:block;font-size:13px;color:var(--muted)}
+    .signal strong{font:700 1.3rem/1.2 var(--display)}
+    .event-line{margin:20px 0 0;font-size:var(--step-body)}
+
+    .compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2vw,28px)}
+    .compare{padding:clamp(24px,2.6vw,40px)}
+    .compare.before{box-shadow:inset 0 6px 0 var(--red)}.compare.after{box-shadow:inset 0 6px 0 var(--green)}
+    .compare-label{font:700 var(--step-small) var(--sans)}
+    .compare h3{font-size:var(--step-lead);margin:14px 0 8px}.compare p{max-width:48ch}
+    .compare-rail{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:24px;font-weight:600}
+    .token{padding:10px 12px;background:var(--surface2);color:var(--ink);font-size:15px}
+    .token.bad{background:var(--red);color:#fff}.token.good{background:var(--green);color:#fff}
+    .rail-arrow{color:var(--muted)}
+    .compare-caption{margin-top:20px;padding:12px 14px;background:var(--bg);font-size:var(--step-small)}
+    .root-cause{margin-top:clamp(16px,2vw,28px);padding:28px;display:grid;grid-template-columns:220px 1fr;gap:24px;align-items:center;background:var(--ink)!important;color:var(--bg);--cyan:#8fd3ff}
+    .root-cause h3{margin:0;font:700 1.1rem/1.3 var(--display);color:var(--accent)}.root-cause p{margin:0}
+
+    .matrix-wrap{overflow-x:auto}
+    .matrix{width:100%;border-collapse:collapse;text-align:left;min-width:720px}
+    .matrix th{font:600 var(--step-small) var(--sans);color:var(--bg);background:var(--ink);padding:16px 20px}
+    .matrix td{padding:18px 20px;border-bottom:1px solid var(--line)}
+    .matrix tbody tr:last-child td{border-bottom:0}.matrix td:first-child{font-weight:700}
+    .pass{font:700 13px var(--sans);background:var(--green);color:#fff;padding:5px 9px;white-space:nowrap}
+    .summary-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:24px}
+    .summary-metrics div{padding:24px;background:var(--surface)}
+    .summary-metrics strong{display:block;font:800 clamp(2rem,1.5rem + 1.6vw,2.8rem)/1.1 var(--display)}
+    .summary-metrics span{font-size:var(--step-small);color:var(--muted)}
+    .footnote{font-size:var(--step-small);color:var(--muted);margin:20px 0 0;max-width:80ch}
+
+    /* case studies 02–04 */
+    .case-hero{padding:clamp(56px,8vw,112px) 0 clamp(48px,6vw,80px)}
+    .case-hero h1{font-size:clamp(2.2rem,1.5rem + 2.8vw,3.8rem)}
+    .case-art{min-height:340px;padding:28px;display:grid;align-content:center;gap:22px}
+    .case-art .diagram-row{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+    .case-art .block{min-width:96px;text-align:center;padding:16px 12px;background:var(--field2);color:var(--text);font:600 14px var(--sans);box-shadow:inset 0 -3px 0 var(--cyan)}
+    .case-art .arrow{color:var(--accent);font-size:1.4rem}
+    .case-art .subline{text-align:center;font-size:var(--step-small);color:var(--muted)}
+    .case-section{padding:clamp(72px,9vw,128px) 0}
+    .case-section:nth-of-type(even){background:var(--surface)}
+    .case-section h2{font-size:var(--step-head);margin:12px 0 36px}
+    .case-two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2vw,28px)}
+    .case-info{background:var(--surface);padding:clamp(24px,2.6vw,40px)}
+    .case-section:nth-of-type(even) .case-info{background:var(--bg)}
+    .case-info b{display:block;font:600 var(--step-small) var(--sans);color:var(--muted)}
+    .case-info h3{font-size:var(--step-lead);margin:10px 0 12px}
+    .case-info ul{padding-left:20px;margin:10px 0 0}.case-info li+li{margin-top:8px}.case-info p{margin:0}
+    .case-info.amber-line{box-shadow:inset 0 6px 0 var(--accent)}.case-info.green-line{box-shadow:inset 0 6px 0 var(--green)}
+    .case-next{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-top:clamp(48px,6vw,80px);padding-bottom:clamp(64px,8vw,112px)}
+    .case-next p{margin:6px 0 0;font:700 clamp(1.3rem,1.1rem + .6vw,1.6rem)/1.3 var(--display)}
+    .case-next .btn{white-space:nowrap}
+
+    .next-step{padding:clamp(80px,10vw,140px) 0;background:var(--field);color:#eef2f7;--muted:#9aa6b8}
+    .next-box{display:flex;justify-content:space-between;gap:40px;align-items:end}
+    .next-box h2{font-size:clamp(1.8rem,1.3rem + 1.6vw,2.6rem);margin:12px 0 18px}.next-box p{margin:0;max-width:60ch;color:#c9d1dd}
+    .next-step .btn{background:var(--field2);color:#eef2f7}.next-step .btn.primary{background:var(--accent);color:var(--accent-ink)}
+    .case-outro-actions{display:flex;gap:10px;flex-wrap:wrap}
+    footer{padding:56px 0 32px;background:var(--warm);font-size:var(--step-small)}
+    .foot-flex{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    footer .foot-flex span:first-child{font:700 clamp(1.2rem,1rem + .8vw,1.6rem)/1.2 var(--display);flex-basis:100%}
+
+    #about,#history,#architecture,#timing,#simulator,#debugging,#verification,#projects{scroll-margin-top:72px}
+    .js-reveal .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}.js-reveal .reveal.in{opacity:1;transform:none}
+    @keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+
+    @media(max-width:1000px){
+      .about-grid,.hero-grid,.case-hero-grid,.arch-grid,.sim-layout{grid-template-columns:1fr}
+      .about-portrait{aspect-ratio:16/9;max-width:none}
+      .detail-stack{grid-template-columns:1fr 1fr}
+      .timing-cards,.history-list{grid-template-columns:1fr 1fr}
+      .about-capabilities{grid-template-columns:1fr}
+    }
+    @media(max-width:680px){
+      .nav{flex-wrap:wrap;gap:6px;padding-top:10px;padding-bottom:10px}.nav-status{display:none}
+      .topbar .site-nav{width:100%;justify-content:space-between;gap:10px}
+      .about-hero h1{font-size:clamp(3.4rem,17vw,5rem)}
+      .hero h1,.case-hero h1{font-size:clamp(3rem,15vw,4.6rem)}
+      .history-heading,.home-heading,.section-top,.next-box,.case-next{display:block}
+      .history-heading p,.home-heading p,.section-note{display:inline-block;margin-top:16px}
+      .project-grid,.history-list,.timing-cards,.detail-stack,.compare-grid,.summary-metrics,.case-two{grid-template-columns:1fr}
+      .history-list a{min-height:0}
+      .stat-strip,.case-specs,.signal-grid{grid-template-columns:1fr 1fr}
+      .flow-view{grid-template-columns:1fr 18px 1fr 18px 1fr;gap:2px}.flow-box{padding:10px;min-height:120px}.flow-box b{font-size:1.6rem}
+      .cycle-list{grid-template-columns:repeat(4,1fr)}
+      .root-cause{grid-template-columns:1fr}
+      .next-box .case-outro-actions,.case-next .btn{margin-top:24px}
+      .case-art{min-height:260px;padding:16px}.case-art .block{min-width:72px;font-size:13px;padding:12px 8px}
+      .visual-bottom div{padding:12px}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}}
+
+    /* Theme toggle: dark is the default; the original editorial palette is the light theme. */
+    html{color-scheme:dark}
+    html:not(.theme-light){--bg:#07111f;--surface:#11263a;--surface2:#1a3449;--field:#05070a;--field2:#0f141c;--warm:#0d2032;--ink:#eaf4fb;--text:#eaf4fb;--muted:#a6bbca;--accent:#f4be65;--accent-ink:#07111f;--cyan:#54d9f5;--green:#74e6ad;--amber:#f4be65;--red:#ff7d89;--line:#294258}
+    html.theme-light{color-scheme:light}
+    .theme-toggle{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:122px;min-height:38px;padding:0 12px;border:1px solid var(--line);border-radius:19px;background:var(--surface);color:var(--ink);font:600 13px var(--sans);white-space:nowrap;transition:background .2s,transform .2s}.theme-toggle:hover{background:var(--surface2);transform:translateY(-1px)}.theme-toggle span:first-child{font-size:1.1rem;line-height:1}.theme-toggle:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+    html:not(.theme-light) .status-badge.flow,html:not(.theme-light) .pass,html:not(.theme-light) .token.good{color:#06281d}
+    html:not(.theme-light) .token.bad{color:#31070e}
+    html:not(.theme-light) .flow-arrow.disabled{color:#607a8c}
+    html:not(.theme-light) .intro-focus .about-note{background:#182a3a;color:#d2dce5}
+    @media(max-width:1000px){.topbar .nav-status{display:none}}
+    @media(max-width:680px){.topbar .brand{font-size:13px}.topbar .brand-mark{width:27px;height:27px;margin-right:6px}.theme-toggle{min-width:38px;width:38px;height:38px;padding:0}.theme-toggle #themeText{display:none}.topbar .site-nav{order:3}.topbar .brand{order:1}.topbar .theme-toggle{order:2;margin-left:auto}}
+
+    /* Featured replacement-ready case study */
+    .featured-card{display:grid;grid-template-columns:1fr .9fr;gap:clamp(24px,4vw,56px);align-items:center;background:var(--ink);color:var(--bg);padding:clamp(26px,4.5vw,64px);margin:0 0 clamp(18px,2vw,28px)}
+    .featured-card .eyebrow{color:var(--accent)}.featured-card h3{font:400 clamp(2.8rem,5.4vw,5.8rem)/.9 var(--display);text-transform:uppercase;margin:15px 0 22px}.featured-card p{font-size:var(--step-lead);line-height:1.45;margin:0 0 24px;max-width:42ch}.featured-card .btn{background:var(--accent);color:var(--accent-ink)}.featured-card .btn:hover{background:var(--bg);color:var(--ink)}.featured-badge{display:inline-block;padding:6px 10px;background:var(--accent);color:var(--accent-ink);font:700 var(--step-small) var(--sans)}.featured-visual{background:var(--field);padding:24px;min-height:250px;display:grid;align-content:center;color:#eef2f7}.featured-visual svg{display:block;width:100%;height:auto}.featured-caption{margin-top:18px;color:#9aa6b8;font-size:var(--step-small)}
+    .flagship-section{padding:clamp(76px,10vw,138px) 0}.flagship-section.alt{background:var(--surface)}.flagship-section h2{font-size:var(--step-head);margin:10px 0 28px}.flagship-intro{max-width:70ch;margin:0 0 32px}.flagship-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(16px,2vw,28px)}.flagship-box{padding:clamp(24px,2.5vw,36px);background:var(--surface)}.flagship-section.alt .flagship-box{background:var(--bg)}.flagship-box b{display:block;color:var(--amber);font-size:var(--step-small)}.flagship-box h3{font-size:var(--step-lead);margin:11px 0}.flagship-box p{margin:0}.flagship-box ul{margin:12px 0 0;padding-left:20px}.flagship-box li+li{margin-top:7px}.flagship-diagram{background:var(--field);padding:clamp(14px,3vw,35px);margin-top:28px;overflow-x:auto}.flagship-diagram svg{display:block;width:100%;min-width:650px;height:auto}.flagship-code-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(16px,2vw,28px)}.code-panel{background:var(--field);color:#d9e6ed;padding:24px;overflow-x:auto}.code-panel .code-title{color:#74e6ad;font-size:var(--step-small);margin-bottom:18px}.code-panel pre{margin:0;font:13px/1.65 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre;tab-size:2}.code-note{color:#9fb3c2;font-size:var(--step-small);margin:18px 0 0}.flagship-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:28px 0}.flagship-metrics div{background:var(--surface);padding:22px}.flagship-metrics small{display:block;color:var(--muted);font-size:var(--step-small)}.flagship-metrics strong{display:block;font:400 clamp(2rem,3vw,3rem)/1 var(--display);margin-top:7px}.flagship-disclosure{padding:17px 20px;background:var(--accent);color:var(--accent-ink);font-size:var(--step-small);margin:28px 0}.flagship-disclosure strong{margin-right:7px}.replace-list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:4px}.replace-list li{background:var(--surface);padding:17px 20px}.replace-list li::before{content:'□';color:var(--amber);font-weight:700;margin-right:11px}
+    @media(max-width:1000px){.featured-card,.flagship-code-grid{grid-template-columns:1fr}.flagship-metrics{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:680px){.flagship-grid,.replace-list{grid-template-columns:1fr}.featured-card h3{font-size:clamp(2.8rem,11vw,4.5rem)}.flagship-metrics{grid-template-columns:1fr 1fr}.flagship-metrics div{padding:15px}}
+
+    .capability-extras{display:flex;flex-wrap:wrap;gap:8px;margin:-24px 0 36px}.capability-extras span{display:inline-block;padding:7px 11px;background:var(--field2);color:#d5e3eb;font-size:var(--step-small)}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">본문으로 이동</a>
+  <header class="topbar"><div class="wrap nav"><a class="brand" href="#home"><span class="brand-mark">F</span> FPGA / SoC ENGINEERING</a><nav class="nav-links site-nav" aria-label="주요 화면"><a href="#home" data-nav="home">HOME</a><a href="#projects" data-nav="projects">PROJECTS</a><a href="#about" data-nav="about">ABOUT</a></nav><div class="nav-status" id="routeStatus"><i class="dot" aria-hidden="true"></i> PORTFOLIO</div><button type="button" id="themeToggle" class="theme-toggle" role="switch" aria-checked="false" aria-label="라이트 모드"><span id="themeIcon" aria-hidden="true">☀</span><span id="themeText">LIGHT MODE</span></button></div></header>
+  <main id="main">
+    <div id="home-view" class="route-view">
+      <section id="about" class="about-hero home-intro"><div class="wrap about-grid"><div><div class="eyebrow">ABOUT / FPGA · SoC HW ENGINEER</div><h1>안녕하세요,<br><span class="cyan">종섭입니다.</span></h1><p>시스템 요구사항을 FPGA/SoC 아키텍처와 보드 회로로 구체화하고, RTL 구현부터 Bring-up·통합 검증까지 이어지는 작업을 수행해 왔습니다. 이 포트폴리오는 설계 판단과 검증 근거를 함께 보여주기 위한 구성입니다.</p><p class="home-intro-sub">아래 수행 분야는 실제 경험을 바탕으로 정리했습니다. 프로젝트별 날짜·사양·성과는 실제 산출물로 교체할 가상 예시입니다.</p><div class="home-actions"><a class="btn primary" href="#projects">포트폴리오 보기 ↓</a><a class="btn" href="#history">프로젝트 연혁 보기 ↓</a></div><p class="home-demo-note">FICTIONAL PORTFOLIO DEMO · 소개 문구와 프로젝트, 수치, 검증 내용은 구성 예시입니다. 실제 경력과 성과로 교체해 사용하세요.</p></div></div></section>
+      <section class="intro-focus"><div class="wrap"><div class="section-index">01 / ENGINEERING APPROACH</div><h2>설계에서 검증까지</h2><div class="about-capabilities"><div class="capability"><b>01 / REQUIREMENTS &amp; BOARD</b><h3>요구사항에서 회로로</h3><p>시스템 요구사항 분석, FPGA 기반 아키텍처 수립, 부품 선정, FPGA/SoC 보드 및 주변회로 설계 검토, 전원 시퀀스와 PCB 제작 연계를 수행했습니다.</p></div><div class="capability"><b>02 / RTL &amp; SOC</b><h3>인터페이스 구현과 통합</h3><p>Verilog/VHDL 기반 로직과 Zynq 계열 SoC, IP·메모리·디지털 인터페이스 연동 및 Vivado 설계·분석 경험을 프로젝트 사례로 풀어낼 수 있습니다.</p></div><div class="capability"><b>03 / BRING-UP &amp; VERIFICATION</b><h3>측정으로 확인하는 설계</h3><p>보드 Bring-up, 오실로스코프·로직 애널라이저 디버깅, 기능·성능·인터페이스 시험, 원인 분석과 개선, 검증 계획서·시험성적서 작성까지 연결했습니다.</p></div></div><div class="capability-extras"><span>Vivado</span><span>Zynq SoC</span><span>DDR / AXI / LVDS</span><span>SPI / I²C / UART / Ethernet</span><span>DC/DC · LDO</span><span>SI/PI · EMI/EMC</span><span>SEL/SEU 보호 설계</span><span>시험 문서 · 형상 관리</span></div><div class="about-note"><strong>PROFILE DRAFT</strong> · 위 수행 분야는 실제 업무 경험을 요약한 것입니다. 프로젝트별 역할·날짜·정량 성과는 관련 산출물을 확인한 뒤 기재합니다.</div></div></section>
+      <section class="project-history" id="history"><div class="wrap"><div class="history-heading"><div><div class="section-index">02 / PROJECT HISTORY</div><h2>프로젝트 연혁</h2></div><p>데이터 수집부터 전송·검증까지 관심 영역이 확장되는 흐름을 네 가지 사례로 정리했습니다.</p></div><ol class="history-list"><li><a href="#project-2"><span class="history-year">2023 · EXAMPLE YEAR</span><h3>Multi-Channel Sensor Capture</h3><p>다중 센서 입력의 수집 순서와 채널 태그 관리</p><span class="history-link">PROJECT 02 보기 ↗</span></a></li><li><a href="#project-3"><span class="history-year">2024 · EXAMPLE YEAR</span><h3>AXI-Stream DMA Bridge</h3><p>스트림과 메모리 사이의 버퍼 및 역압력 설계</p><span class="history-link">PROJECT 03 보기 ↗</span></a></li><li><a href="#project-4"><span class="history-year">2025 · EXAMPLE YEAR</span><h3>Telemetry Packet Controller</h3><p>프레임 경계, CRC-16, 오류 상태 관리</p><span class="history-link">PROJECT 04 보기 ↗</span></a></li><li><a href="#project-1"><span class="history-year">2026 · EXAMPLE YEAR</span><h3>Digital Signal Pipeline</h3><p>ready/valid 타이밍과 출력 정지 시 데이터 보존</p><span class="history-link">PROJECT 01 보기 ↗</span></a></li></ol><p class="history-note">FICTIONAL TIMELINE · 연도와 수행 순서는 시각화용 예시이며 실제 프로젝트 이력이 아닙니다. 대표 템플릿은 연혁에 포함되지 않습니다.</p></div></section>
+      <section class="home-section" id="projects"><div class="wrap"><div class="home-heading"><div><div class="section-index">03 / SELECTED PROJECTS</div><h2>Engineering Projects</h2></div><p>대표 템플릿과 네 개의 사례에서 설계 의도, 데이터 경로, 검증 관점을 살펴볼 수 있습니다.</p></div><div class="featured-card"><div><span class="featured-badge">FEATURED / REPLACEMENT TEMPLATE</span><div class="eyebrow" style="margin-top:18px">PROJECT 05 · MODEL CASE STUDY</div><h3>Dual-Clock<br>Telemetry Bridge</h3><p>요구사항·보드 설계·RTL·Bring-up·검증 산출물을 한 흐름으로 연결한 가상 대표 사례입니다. 실제 프로젝트 자료로 단계별 교체할 수 있습니다.</p><a class="btn" href="#project-5">대표 사례 자세히 보기 ↗</a></div><div class="featured-visual" aria-hidden="true"><svg viewBox="0 0 520 235"><g font-family="monospace" font-size="11" fill="#9cb4c5"><text x="12" y="28">ACQUISITION CLOCK · 80 MHz</text><text x="280" y="28">FABRIC CLOCK · 125 MHz</text></g><g fill="#102d40" stroke="#54d9f5" stroke-width="2"><rect x="14" y="67" width="105" height="76"/><rect x="160" y="67" width="154" height="76"/><rect x="356" y="67" width="146" height="76"/></g><g font-family="monospace" font-size="13" fill="#e6f5fa" text-anchor="middle"><text x="66" y="99">SENSOR</text><text x="66" y="118">IF</text><text x="237" y="99">ASYNC FIFO</text><text x="237" y="118">DATA + TLAST</text><text x="429" y="99">AXI-STREAM</text><text x="429" y="118">OUTPUT</text></g><g stroke="#74e6ad" stroke-width="2.5"><path d="M119 105H155"/><path d="M314 105H351"/></g><path d="M156 167H313" stroke="#f4be65" stroke-width="2" stroke-dasharray="5 5"/><text x="235" y="189" fill="#f4be65" text-anchor="middle" font-family="monospace" font-size="11">CLOCK DOMAIN CROSSING</text></svg><div class="featured-caption">ILLUSTRATIVE ARCHITECTURE · ALL RESULTS ARE FICTIONAL</div></div></div><div class="project-grid"><a class="project-card" href="#project-1" aria-label="프로젝트 1: Digital Signal Pipeline 상세 보기"><div class="project-art"><svg viewBox="0 0 520 170" aria-hidden="true"><g fill="none" stroke="#54d9f5" stroke-width="2.5"><path d="M20 106h45V64h48v42h49V64h48v42h49V64h48v42h49V64h48v42h49V64h48"/><path stroke="#74e6ad" d="M20 137h110V95h100v42h100V95h170"/></g><rect x="215" y="20" width="100" height="140" fill="#f4be6514" stroke="#f4be6577" stroke-dasharray="4 4"/><text x="226" y="39" fill="#f4be65" font-family="monospace" font-size="11">STALL</text></svg></div><div class="project-card-body"><div class="project-card-top"><b>PROJECT 01</b><span>RTL / TIMING</span></div><h3>Digital Signal Pipeline</h3><p>100 MHz · 16-bit ready/valid 파이프라인의 데이터 유지와 순서 보장을 8사이클 모델로 탐색합니다.</p><div class="project-card-foot"><div class="card-tags"><span>Verilog</span><span>Ready/Valid</span></div><span>EXPLORE ↗</span></div></div></a><a class="project-card" href="#project-2" aria-label="프로젝트 2: Multi-Channel Sensor Capture 상세 보기"><div class="project-art"><svg viewBox="0 0 520 170" aria-hidden="true"><g fill="none" stroke="#54d9f5" stroke-width="2"><path d="M12 38h95l30 43h75M12 67h95l30 14M12 96h95l30-15M12 125h95l30-44"/><path d="M310 81h160" stroke="#74e6ad"/></g><rect x="212" y="51" width="99" height="60" fill="#113e50" stroke="#54d9f5"/><text x="261" y="86" fill="#e0f6fa" text-anchor="middle" font-family="monospace" font-size="12">CAPTURE</text><g fill="#74e6ad"><circle cx="470" cy="81" r="5"/></g></svg></div><div class="project-card-body"><div class="project-card-top"><b>PROJECT 02</b><span>DATA ACQUISITION</span></div><h3>Multi-Channel Sensor Capture</h3><p>서로 다른 입력 채널을 수집해 순서가 명확한 샘플 스트림으로 정렬하는 가상 캡처 구조입니다.</p><div class="project-card-foot"><div class="card-tags"><span>ADC IF</span><span>Arbitration</span></div><span>EXPLORE ↗</span></div></div></a><a class="project-card" href="#project-3" aria-label="프로젝트 3: AXI-Stream DMA Bridge 상세 보기"><div class="project-art"><svg viewBox="0 0 520 170" aria-hidden="true"><g fill="none" stroke="#54d9f5" stroke-width="2"><rect x="31" y="57" width="105" height="56"/><rect x="205" y="57" width="105" height="56"/><rect x="378" y="57" width="105" height="56"/><path d="M136 85h68m106 0h67"/></g><text x="83" y="90" text-anchor="middle" fill="#dff8fc" font-family="monospace" font-size="12">AXIS</text><text x="257" y="90" text-anchor="middle" fill="#dff8fc" font-family="monospace" font-size="12">FIFO</text><text x="430" y="90" text-anchor="middle" fill="#dff8fc" font-family="monospace" font-size="12">DMA</text><path d="M228 126h57" stroke="#f4be65" stroke-width="2" stroke-dasharray="4 4"/></svg></div><div class="project-card-body"><div class="project-card-top"><b>PROJECT 03</b><span>SOC INTERCONNECT</span></div><h3>AXI-Stream DMA Bridge</h3><p>스트림 입력과 메모리 전송 사이의 속도 차이를 FIFO와 흐름 제어로 흡수하는 가상 설계입니다.</p><div class="project-card-foot"><div class="card-tags"><span>AXI-Stream</span><span>FIFO</span></div><span>EXPLORE ↗</span></div></div></a><a class="project-card" href="#project-4" aria-label="프로젝트 4: Telemetry Packet Controller 상세 보기"><div class="project-art"><svg viewBox="0 0 520 170" aria-hidden="true"><path d="M30 85h75m90 0h75m90 0h130" fill="none" stroke="#54d9f5" stroke-width="2"/><g fill="#103e50" stroke="#54d9f5"><rect x="105" y="53" width="90" height="64"/><rect x="270" y="53" width="90" height="64"/></g><text x="150" y="90" fill="#e2f7fb" text-anchor="middle" font-family="monospace" font-size="12">FRAME</text><text x="315" y="90" fill="#e2f7fb" text-anchor="middle" font-family="monospace" font-size="12">CRC-16</text><g fill="#74e6ad"><circle cx="470" cy="85" r="7"/></g><text x="30" y="41" fill="#9bbac8" font-family="monospace" font-size="11">PACKET IN</text><text x="408" y="41" fill="#9bbac8" font-family="monospace" font-size="11">VALID OUT</text></svg></div><div class="project-card-body"><div class="project-card-top"><b>PROJECT 04</b><span>PACKET LOGIC</span></div><h3>Telemetry Packet Controller</h3><p>페이로드 프레이밍과 CRC-16 검사로 오류를 표시하는 가상 텔레메트리 데이터 경로입니다.</p><div class="project-card-foot"><div class="card-tags"><span>FSM</span><span>CRC-16</span></div><span>EXPLORE ↗</span></div></div></a></div></div></section>
+    </div>
+    <div id="project1-view" class="route-view" hidden><div class="route-breadcrumb"><div class="wrap crumb-inner"><a href="#home">HOME</a><span class="sep">/</span><a href="#projects">PROJECTS</a><span class="sep">/</span><span>01 · DIGITAL SIGNAL PIPELINE</span></div></div>
+    <div id="top" class="hero"><div class="wrap hero-grid"><div><div class="eyebrow">PORTFOLIO CASE STUDY / 01</div><h1>Digital Signal<span>Pipeline</span></h1><p class="hero-lead">100 MHz 클럭에서 16-bit 데이터를 처리하는 단일 단계 RTL 파이프라인. ready/valid 핸드셰이크로 출력 정지 중에도 데이터 순서와 무결성을 유지하는 설계 과정을 시각화했습니다.</p><div class="hero-actions"><a class="btn primary" href="#simulator">시뮬레이터 보기 <span aria-hidden="true">↗</span></a><a class="btn" href="#architecture">설계 구조 살펴보기 <span aria-hidden="true">↓</span></a></div><div class="disclaimer"><strong>FICTIONAL DATA</strong><span>이 페이지의 프로젝트, 사양, 파형, 검증 결과는 포트폴리오 구성용 가상 예시입니다. 실제 경력이나 Vivado 실행 결과를 나타내지 않습니다.</span></div></div><div class="hero-visual" aria-hidden="true"><div class="visual-top"><span>PIPELINE MONITOR / ILLUSTRATIVE</span><span>● SIGNAL ACTIVE</span></div><svg viewBox="0 0 520 390" role="img" aria-label="장식용 디지털 파형"><defs><pattern id="heroGrid" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" fill="none" stroke="#41617a" stroke-width=".6" opacity=".35"/></pattern><linearGradient id="heroGlow"><stop stop-color="#54d9f5"/><stop offset="1" stop-color="#74e6ad"/></linearGradient></defs><rect width="520" height="390" fill="url(#heroGrid)"/><g font-family="monospace" font-size="10" fill="#779ab1"><text x="24" y="50">CLK</text><text x="24" y="112">IN_VALID</text><text x="24" y="174">OUT_READY</text><text x="24" y="236">OUT_VALID</text><text x="24" y="298">DATA</text></g><g stroke="#34566d" stroke-width="1"><path d="M95 69H495M95 131H495M95 193H495M95 255H495M95 317H495"/></g><path d="M95 62h25v-24h25v24h25v-24h25v24h25v-24h25v24h25v-24h25v24h25v-24h25v24h25v-24h25v24h25v-24h25v24h25v-24h25" fill="none" stroke="#70d9ee" stroke-width="2"/><path d="M95 124h45v-24h150v24h50v-24h155" fill="none" stroke="#74e6ad" stroke-width="2.5"/><path d="M95 162h170v24h100v-24h130" fill="none" stroke="#f4be65" stroke-width="2.5"/><path d="M95 248h45v-24h355" fill="none" stroke="#54d9f5" stroke-width="2.5"/><path d="M95 310h45l13-16h52l13 16h45l13-16h105l13 16h45l13-16h55l13 16h35" fill="none" stroke="url(#heroGlow)" stroke-width="2.5"/><rect x="270" y="35" width="88" height="288" fill="#f4be6510" stroke="#f4be6566" stroke-dasharray="3 4"/><text x="275" y="350" fill="#f4be65" font-family="monospace" font-size="10">BACKPRESSURE</text></svg><div class="visual-bottom"><div><small>CLOCK</small><b>100 MHz</b></div><div><small>DATA WIDTH</small><b>16 bit</b></div><div><small>BASE LATENCY</small><b>1 cycle</b></div></div></div></div></div>
+    <div class="wrap"><div class="stat-strip"><div class="stat"><span class="metric-label">DESIGN TYPE</span><strong class="cyan">RTL</strong><small>단일 레지스터 파이프라인</small></div><div class="stat"><span class="metric-label">HANDSHAKE</span><strong>R / V</strong><small>ready · valid 흐름 제어</small></div><div class="stat"><span class="metric-label">CLOCK PERIOD</span><strong>10 ns</strong><small>가상 목표 주기</small></div><div class="stat"><span class="metric-label">SCENARIO</span><strong>8 cycles</strong><small>4개 샘플 전송</small></div></div></div>
+    <section class="content" id="architecture"><div class="wrap"><div class="section-top"><div><div class="section-index">01 / SYSTEM DESIGN</div><h2>RTL Architecture</h2><p>입력 수락, 처리 레지스터, 출력 핸드셰이크를 하나의 동기식 데이터 경로로 연결했습니다. 레지스터가 비어 있거나 현재 출력이 수락될 때만 새 입력을 받습니다.</p></div><span class="section-note">ILLUSTRATIVE DESIGN</span></div><div class="arch-grid"><div class="panel"><div class="panel-head"><span class="eyebrow">DATA PATH / CONTROL PATH</span><span class="mono">100 MHz · 16-bit</span></div><div class="architecture"><svg viewBox="0 0 800 390" role="img" aria-labelledby="archTitle archDesc"><title id="archTitle">단일 단계 ready/valid 파이프라인 구조</title><desc id="archDesc">입력 데이터가 ready/valid 인터페이스를 통과하여 처리 레지스터에 저장되고 출력으로 전달됩니다. 출력 ready 신호가 흐름 제어를 통해 입력 ready를 결정합니다.</desc><defs><pattern id="archGrid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#37546c" stroke-width=".6" opacity=".4"/></pattern><marker id="arrowC" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#54d9f5"/></marker><marker id="arrowA" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#f4be65"/></marker></defs><rect width="800" height="390" fill="url(#archGrid)"/><rect x="148" y="43" width="498" height="302" rx="8" fill="#112b40" fill-opacity=".45" stroke="#50718a" stroke-dasharray="6 5"/><text x="170" y="70" fill="#8eb2c7" font-family="monospace" font-size="14">FPGA FABRIC · SYSTEM CLOCK 100 MHz</text><rect x="25" y="151" width="111" height="76" rx="5" fill="#17334a" stroke="#69879a"/><text x="80" y="181" fill="#eaf4fb" text-anchor="middle" font-family="monospace" font-size="15">INPUT</text><text x="80" y="204" fill="#9ab9c9" text-anchor="middle" font-family="monospace" font-size="11">16-bit sample</text><rect x="174" y="135" width="165" height="108" rx="5" fill="#0f3c51" stroke="#54d9f5" stroke-width="2"/><text x="256" y="169" fill="#eaf4fb" text-anchor="middle" font-family="monospace" font-size="16">INPUT IF</text><text x="256" y="194" fill="#54d9f5" text-anchor="middle" font-family="monospace" font-size="12">valid / ready</text><text x="256" y="219" fill="#9bbcc9" text-anchor="middle" font-family="monospace" font-size="11">accept on edge</text><rect x="375" y="135" width="215" height="108" rx="5" fill="#0f3c51" stroke="#54d9f5" stroke-width="2"/><text x="482" y="169" fill="#eaf4fb" text-anchor="middle" font-family="monospace" font-size="16">PIPELINE REG</text><text x="482" y="194" fill="#54d9f5" text-anchor="middle" font-family="monospace" font-size="12">data[15:0] + valid</text><text x="482" y="219" fill="#9bbcc9" text-anchor="middle" font-family="monospace" font-size="11">hold while stalled</text><rect x="663" y="151" width="111" height="76" rx="5" fill="#17334a" stroke="#69879a"/><text x="718" y="181" fill="#eaf4fb" text-anchor="middle" font-family="monospace" font-size="15">OUTPUT</text><text x="718" y="204" fill="#9ab9c9" text-anchor="middle" font-family="monospace" font-size="11">16-bit sample</text><g fill="none" stroke="#54d9f5" stroke-width="2.5" marker-end="url(#arrowC)"><path d="M136 189H169"/><path d="M339 189H370"/><path d="M590 189H658"/></g><rect x="312" y="279" width="178" height="46" rx="4" fill="#3a3226" stroke="#f4be65"/><text x="401" y="307" text-anchor="middle" fill="#f4be65" font-family="monospace" font-size="13">FLOW CONTROL</text><g fill="none" stroke="#f4be65" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#arrowA)"><path d="M718 227V302H495"/><path d="M401 279V249"/><path d="M333 302H256V249"/></g><text x="567" y="292" fill="#e5bb75" font-family="monospace" font-size="11">out_ready</text><text x="180" y="285" fill="#e5bb75" font-family="monospace" font-size="11">in_ready</text></svg></div></div><div class="detail-stack"><div class="panel detail-card"><div class="eyebrow">DESIGN REQUIREMENTS</div><h3>데이터 손실 없는 연속 처리</h3><ul><li>상승 에지에서만 입력 수락과 출력 전송을 판정</li><li>출력 중단 시 기존 샘플과 valid 상태 유지</li><li>수신 재개 시 입력 순서대로 전송</li></ul></div><div class="panel detail-card"><div class="eyebrow">IMPLEMENTATION</div><h3>단일 단계 동기식 제어</h3><p>입력 수락 조건은 <span class="cyan mono">in_valid &amp; in_ready</span>, 출력 전송 조건은 <span class="green mono">out_valid &amp; out_ready</span>입니다. <span class="amber mono">in_ready = !reg_valid || out_ready</span>로 흐름을 제어합니다.</p><div class="pill-row"><span class="pill">Verilog HDL</span><span class="pill">Register Pipeline</span><span class="pill">Ready / Valid</span></div></div></div></div></div></section>
+    <section class="content" id="timing"><div class="wrap"><div class="section-top"><div><div class="section-index">02 / FUNCTIONAL TIMING</div><h2>Timing &amp; Simulation</h2><p>8개 상승 에지에서 핸드셰이크와 레지스터 상태가 어떻게 변하는지 보여줍니다. 파형은 아래 브라우저 모델에서 계산한 값으로, 실제 RTL 시뮬레이터 캡처가 아닙니다.</p></div><span class="section-note">MODELED WAVEFORM</span></div><div class="timing-grid"><div class="panel wave-panel"><div class="panel-head"><span class="eyebrow">ILLUSTRATIVE WAVEFORM / 8 CYCLES</span><span class="mono" id="waveSelected">SELECTED C1</span></div><div class="wave-scroll"><svg class="wave-svg" id="waveform" viewBox="0 0 1060 390" role="img" aria-label="8사이클 ready valid 파형, 파형 구간을 누르면 해당 사이클로 이동"></svg></div><div class="wave-caption"><div class="legend"><span class="cyan"><i></i> 입력 / 유효</span><span class="green"><i></i> 전송 완료</span><span class="amber"><i></i> 역압력 / 대기</span></div><span>각 구간 선택 가능 · 신호는 상승 에지 직전, REG는 에지 직후</span></div></div><div class="timing-cards"><div class="timing-card"><b>01 / CLOCK</b><h3>Clock Synchronization</h3><p>100 MHz, 10 ns 주기를 가정하며 모든 상태 갱신은 상승 에지에서 이뤄집니다.</p></div><div class="timing-card"><b>02 / LATENCY</b><h3>Pipeline Latency</h3><p>정상 흐름에서 C1에 수락한 A1을 C2에 전송합니다. 기본 지연은 1사이클입니다.</p></div><div class="timing-card"><b>03 / BACKPRESSURE</b><h3>Flow Control</h3><p>C3–C4에서 수신측 ready가 0이면 B2를 유지하며 C3 입력을 대기시킵니다.</p></div><div class="timing-card"><b>04 / INTEGRITY</b><h3>Ordered Delivery</h3><p>수신이 재개된 C5부터 B2, C3, D4를 순서대로 전송합니다.</p></div></div></div></div></section>
+    <section class="content" id="simulator"><div class="wrap"><div class="section-top"><div><div class="section-index">03 / EXPLORE THE LOGIC</div><h2>Interactive Simulator</h2><p>사이클을 이동해 입력, 레지스터, 출력을 비교해 보세요. 입력과 출력 신호는 상승 에지 직전 값, 레지스터는 상승 에지 직후 상태입니다. A1–D4는 16-bit 샘플을 구분하기 위한 표시용 ID입니다.</p></div><span class="section-note">BROWSER LOGIC MODEL</span></div><div class="sim-layout"><div class="panel control-panel"><div class="control-top"><div><div class="eyebrow">CLOCK CYCLE</div><div class="cycle-big" id="cycleNumber">01<span> / 08</span></div><div class="muted mono" id="cycleTime">t = 0–10 ns</div></div><div class="status-badge flow" id="statusBadge">FLOW</div></div><label class="slider-label" for="cycleSlider"><span>사이클 탐색</span><strong id="cycleLabel">C1</strong></label><input id="cycleSlider" type="range" min="1" max="8" step="1" value="1" aria-describedby="controlHelp"><div class="ticks"><span>C1</span><span>C3</span><span>C5</span><span>C8</span></div><div class="transport"><button type="button" id="prevBtn" aria-label="이전 사이클">← PREV</button><button type="button" class="play" id="playBtn" aria-label="자동 재생">▶ PLAY</button><button type="button" id="nextBtn" aria-label="다음 사이클">NEXT →</button></div><p class="control-help" id="controlHelp">버튼, 슬라이더, 파형 구간을 사용할 수 있습니다. 슬라이더가 선택된 상태에서는 ← / → 키로도 이동합니다.</p><div class="cycle-list" id="cycleButtons" aria-label="사이클 바로가기"></div></div><div class="panel sim-state"><div class="panel-head" style="padding:0 0 15px"><span class="eyebrow">PIPELINE STATE</span><span class="mono">RISING EDGE MODEL</span></div><div class="state-banner" id="stateBanner" aria-live="polite"></div><div class="flow-view" aria-label="현재 사이클 데이터 흐름"><div class="flow-box" id="inputBox"><small>INPUT / PRE-EDGE</small><b id="inputData">A1</b><span id="inputCaption">수락</span></div><div class="flow-arrow" id="inputArrow" aria-hidden="true">→</div><div class="flow-box focus" id="registerBox"><small>REGISTER / POST-EDGE</small><b id="registerData">A1</b><span id="registerCaption">저장됨</span></div><div class="flow-arrow" id="outputArrow" aria-hidden="true">→</div><div class="flow-box" id="outputBox"><small>OUTPUT / PRE-EDGE</small><b id="outputData">—</b><span id="outputCaption">전송 없음</span></div></div><div class="signal-grid"><div class="signal"><span class="signal-name">IN_VALID</span><strong id="inValid">1</strong></div><div class="signal"><span class="signal-name">IN_READY</span><strong id="inReady">1</strong></div><div class="signal"><span class="signal-name">OUT_VALID</span><strong id="outValid">0</strong></div><div class="signal"><span class="signal-name">OUT_READY</span><strong id="outReady">1</strong></div></div><p class="event-line" id="eventLine"><strong>EDGE EVENT</strong> A1 수락 · 레지스터에 저장</p></div></div></div></section>
+    <section class="content" id="debugging"><div class="wrap"><div class="section-top"><div><div class="section-index">04 / ROOT CAUSE &amp; FIX</div><h2>Backpressure Handling</h2><p>출력 중단 시 레지스터를 무조건 갱신하는 결함을 가정했습니다. valid/ready 제어로 출력이 수락될 때까지 기존 데이터를 보존합니다.</p></div><span class="section-note">HYPOTHETICAL ISSUE</span></div><div class="compare-grid"><div class="panel compare before"><div class="compare-label red">BEFORE / FAULTY UPDATE</div><h3>대기 중 데이터 덮어쓰기</h3><p>출력 ready가 0인데도 신규 입력으로 레지스터를 갱신하면 B2가 전송되기 전에 사라집니다.</p><div class="compare-rail"><span class="token">REG B2</span><span class="rail-arrow">→</span><span class="token bad">REG C3</span><span class="rail-arrow">→</span><span class="token bad">B2 LOST</span></div><div class="compare-caption red">C3에서 out_ready=0 · 잘못된 갱신으로 B2 유실</div></div><div class="panel compare after"><div class="compare-label green">AFTER / HANDSHAKE GATED</div><h3>전송 완료까지 데이터 유지</h3><p>출력 정지 중 in_ready를 0으로 낮춰 C3 입력을 대기시키고, B2와 valid를 그대로 유지합니다.</p><div class="compare-rail"><span class="token">REG B2</span><span class="rail-arrow">→</span><span class="token good">HOLD B2</span><span class="rail-arrow">→</span><span class="token good">SEND B2</span></div><div class="compare-caption green">C3–C4 유지 · C5에서 B2 전송 후 C3 수락</div></div></div><div class="panel root-cause"><h3>ROOT CAUSE / SOLUTION</h3><p>결함의 가상 원인은 출력 수신 가능 상태와 레지스터 갱신 조건의 분리입니다. <span class="cyan mono">!reg_valid || out_ready</span>일 때만 새 입력을 수락하도록 제어하여, 출력이 막혀 있을 때 데이터와 유효 비트를 유지합니다.</p></div></div></section>
+    <section class="content" id="verification"><div class="wrap"><div class="section-top"><div><div class="section-index">05 / SCENARIO CHECKS</div><h2>Verification Matrix</h2><p>8사이클 브라우저 모델에 대한 기대 동작과 예시 결과를 정리했습니다. 아래 판정은 실제 RTL 테스트벤치나 타이밍 클로저 결과가 아닙니다.</p></div><span class="section-note">EXAMPLE RESULTS ONLY</span></div><div class="panel matrix-wrap"><table class="matrix"><thead><tr><th scope="col">SCENARIO</th><th scope="col">EXPECTED BEHAVIOR</th><th scope="col">EXAMPLE OBSERVATION</th><th scope="col">MODEL CHECK</th></tr></thead><tbody><tr><td>연속 입력</td><td>C1–C2에서 A1, B2 순서대로 수락</td><td>A1은 C2 전송, B2는 레지스터에 저장</td><td><span class="pass">MATCH</span></td></tr><tr><td>출력 중단</td><td>C3–C4에서 B2 유지, C3 미수락</td><td>reg_data=B2, in_ready=0</td><td><span class="pass">MATCH</span></td></tr><tr><td>출력 재개</td><td>C5에서 B2 전송과 C3 수락 동시 발생</td><td>전송 B2, 다음 reg_data=C3</td><td><span class="pass">MATCH</span></td></tr><tr><td>순서 · 무결성</td><td>입력 4개 모두 순서대로 출력</td><td>A1 → B2 → C3 → D4, 손실 0</td><td><span class="pass">MATCH</span></td></tr><tr><td>입력 종료</td><td>C8에서 D4 전송 후 valid 해제</td><td>reg_valid=0, 레지스터 비움</td><td><span class="pass">MATCH</span></td></tr></tbody></table></div><div class="summary-metrics"><div><strong class="cyan">04</strong><span>INPUT SAMPLES</span></div><div><strong class="green">04</strong><span>OUTPUT SAMPLES</span></div><div><strong class="amber">00</strong><span>MODELED DATA LOSS</span></div></div><p class="footnote">가상 시나리오의 기능 동작만 설명합니다. 실제 포트폴리오에는 공개 가능한 RTL 시뮬레이션, 테스트벤치 결과와 구현 후 WNS/TNS 및 Setup/Hold 분석을 별도로 추가해야 합니다.</p></div></section>
+    </div>
+    <div id="project2-view" class="route-view case-view" hidden><div class="route-breadcrumb"><div class="wrap crumb-inner"><a href="#home">HOME</a><span class="sep">/</span><a href="#projects">PROJECTS</a><span class="sep">/</span><span>02 · MULTI-CHANNEL SENSOR CAPTURE</span></div></div><section class="case-hero"><div class="wrap case-hero-grid"><div><div class="eyebrow">PROJECT 02 / DATA ACQUISITION</div><h1>Multi-Channel Sensor Capture</h1><p>여러 센서 입력을 하나의 동기식 샘플 스트림으로 모으는 가상 FPGA 수집 모듈입니다. 채널별 유효 신호와 출력 준비 상태를 함께 고려해 순서를 제어합니다.</p><div class="pill-row"><span class="pill">4 input channels</span><span class="pill">16-bit samples</span><span class="pill">Round-robin</span></div><div class="disclaimer" style="margin-top:25px"><strong>FICTIONAL DATA</strong><span>이 프로젝트의 구성, 기술 사양 및 검증 항목은 가상 예시입니다. 실제 제작·측정·테스트 결과가 아닙니다.</span></div></div><div class="case-art" role="img" aria-label="Multi-Channel Sensor Capture의 가상 데이터 흐름"><div class="eyebrow">SYSTEM DATA FLOW / ILLUSTRATIVE</div><div class="diagram-row"><span class="block">CH 0–3</span><span class="arrow" aria-hidden="true">→</span><span class="block">ARBITER</span><span class="arrow" aria-hidden="true">→</span><span class="block">SAMPLE FIFO</span><span class="arrow" aria-hidden="true">→</span><span class="block">STREAM OUT</span></div><div class="subline">INPUT → CONTROL → BUFFER / CHECK → OUTPUT</div></div></div></section><div class="wrap"><div class="case-specs"><div><small>INPUT</small><strong>4 CHANNELS</strong></div><div><small>DATA</small><strong>16 BIT</strong></div><div><small>POLICY</small><strong>ROUND ROBIN</strong></div><div><small>STATUS</small><strong>ILLUSTRATIVE</strong></div></div></div><section class="case-section"><div class="wrap"><div class="section-index">01 / DESIGN INTENT</div><h2>Architecture &amp; Logic</h2><div class="case-two"><div class="case-info amber-line"><b>DESIGN CHALLENGE</b><h3>문제 정의</h3><p>동시에 여러 채널이 유효해질 때 고정 우선순위만 쓰면 특정 채널이 오래 대기할 수 있습니다.</p></div><div class="case-info green-line"><b>CONTROL STRATEGY</b><h3>설계 접근</h3><p>라운드 로빈 선택기와 채널 태그를 사용해 수락 순서를 기록하고, 출력이 막히면 FIFO 쓰기 가능 여부에 따라 입력 수락을 제한합니다.</p></div></div></div></section><section class="case-section"><div class="wrap"><div class="section-index">02 / VERIFICATION PLAN</div><h2>Scenario Checks</h2><div class="case-info"><b>EXPECTED CHECKS · NOT EXECUTED RESULTS</b><h3>실제 구현 시 확인할 항목</h3><ul><li>동시 입력 시 각 채널의 선택 순서가 순환하는지 확인</li><li>FIFO 가득 참 상태에서 신규 샘플이 수락되지 않는지 확인</li><li>출력 재개 후 채널 태그와 샘플 순서가 유지되는지 확인</li></ul></div><p class="footnote">이 항목은 테스트 계획의 예시입니다. 합격·통과 판정이나 실제 시뮬레이션 결과를 의미하지 않습니다.</p></div></section><div class="wrap case-next"><div><div class="eyebrow">CONTINUE EXPLORING</div><p>다음 프로젝트 · AXI-Stream DMA Bridge</p></div><a class="btn primary" href="#project-3">다음 프로젝트 보기 →</a></div></div>    <div id="project3-view" class="route-view case-view" hidden><div class="route-breadcrumb"><div class="wrap crumb-inner"><a href="#home">HOME</a><span class="sep">/</span><a href="#projects">PROJECTS</a><span class="sep">/</span><span>03 · AXI-STREAM DMA BRIDGE</span></div></div><section class="case-hero"><div class="wrap case-hero-grid"><div><div class="eyebrow">PROJECT 03 / SOC INTERCONNECT</div><h1>AXI-Stream DMA Bridge</h1><p>스트리밍 처리 블록과 메모리 전송 엔진 사이를 잇는 가상 SoC 데이터 경로입니다. 두 인터페이스의 처리 속도 차이를 FIFO와 ready 신호로 조절합니다.</p><div class="pill-row"><span class="pill">AXI4-Stream</span><span class="pill">FIFO buffering</span><span class="pill">Backpressure</span></div><div class="disclaimer" style="margin-top:25px"><strong>FICTIONAL DATA</strong><span>이 프로젝트의 구성, 기술 사양 및 검증 항목은 가상 예시입니다. 실제 제작·측정·테스트 결과가 아닙니다.</span></div></div><div class="case-art" role="img" aria-label="AXI-Stream DMA Bridge의 가상 데이터 흐름"><div class="eyebrow">SYSTEM DATA FLOW / ILLUSTRATIVE</div><div class="diagram-row"><span class="block">AXIS IN</span><span class="arrow" aria-hidden="true">→</span><span class="block">ASYNC FIFO</span><span class="arrow" aria-hidden="true">→</span><span class="block">DMA WRITER</span><span class="arrow" aria-hidden="true">→</span><span class="block">MEMORY</span></div><div class="subline">INPUT → CONTROL → BUFFER / CHECK → OUTPUT</div></div></div></section><div class="wrap"><div class="case-specs"><div><small>INTERFACE</small><strong>AXI4-STREAM</strong></div><div><small>BUFFER</small><strong>FIFO</strong></div><div><small>CONTROL</small><strong>READY / VALID</strong></div><div><small>STATUS</small><strong>ILLUSTRATIVE</strong></div></div></div><section class="case-section"><div class="wrap"><div class="section-index">01 / DESIGN INTENT</div><h2>Architecture &amp; Logic</h2><div class="case-two"><div class="case-info amber-line"><b>DESIGN CHALLENGE</b><h3>문제 정의</h3><p>메모리 측 전송이 지연되면 스트림 입력을 계속 수락할 수 없어 버퍼 오버플로가 발생할 수 있습니다.</p></div><div class="case-info green-line"><b>CONTROL STRATEGY</b><h3>설계 접근</h3><p>FIFO 점유율에 따라 상류 ready를 낮추고, 프레임 경계 정보와 데이터 유효 신호를 함께 저장하여 전송 재개 후 순서를 복원합니다.</p></div></div></div></section><section class="case-section"><div class="wrap"><div class="section-index">02 / VERIFICATION PLAN</div><h2>Scenario Checks</h2><div class="case-info"><b>EXPECTED CHECKS · NOT EXECUTED RESULTS</b><h3>실제 구현 시 확인할 항목</h3><ul><li>FIFO full/empty 경계에서 읽기와 쓰기 조건 확인</li><li>DMA 대기 중 입력 역압력이 전파되는지 확인</li><li>프레임 마지막 비트와 데이터 순서가 보존되는지 확인</li></ul></div><p class="footnote">이 항목은 테스트 계획의 예시입니다. 합격·통과 판정이나 실제 시뮬레이션 결과를 의미하지 않습니다.</p></div></section><div class="wrap case-next"><div><div class="eyebrow">CONTINUE EXPLORING</div><p>다음 프로젝트 · Telemetry Packet Controller</p></div><a class="btn primary" href="#project-4">다음 프로젝트 보기 →</a></div></div>    <div id="project4-view" class="route-view case-view" hidden><div class="route-breadcrumb"><div class="wrap crumb-inner"><a href="#home">HOME</a><span class="sep">/</span><a href="#projects">PROJECTS</a><span class="sep">/</span><span>04 · TELEMETRY PACKET CONTROLLER</span></div></div><section class="case-hero"><div class="wrap case-hero-grid"><div><div class="eyebrow">PROJECT 04 / PACKET LOGIC</div><h1>Telemetry Packet Controller</h1><p>센서 데이터를 프레임으로 구성하고 CRC-16 검사 상태를 내보내는 가상 패킷 제어 모듈입니다. 오류가 발생하면 해당 프레임의 상태를 명확히 구분합니다.</p><div class="pill-row"><span class="pill">FSM</span><span class="pill">CRC-16</span><span class="pill">Error flags</span></div><div class="disclaimer" style="margin-top:25px"><strong>FICTIONAL DATA</strong><span>이 프로젝트의 구성, 기술 사양 및 검증 항목은 가상 예시입니다. 실제 제작·측정·테스트 결과가 아닙니다.</span></div></div><div class="case-art" role="img" aria-label="Telemetry Packet Controller의 가상 데이터 흐름"><div class="eyebrow">SYSTEM DATA FLOW / ILLUSTRATIVE</div><div class="diagram-row"><span class="block">PAYLOAD</span><span class="arrow" aria-hidden="true">→</span><span class="block">FRAMER</span><span class="arrow" aria-hidden="true">→</span><span class="block">CRC-16</span><span class="arrow" aria-hidden="true">→</span><span class="block">PACKET OUT</span></div><div class="subline">INPUT → CONTROL → BUFFER / CHECK → OUTPUT</div></div></div></section><div class="wrap"><div class="case-specs"><div><small>FRAME</small><strong>HEADER + PAYLOAD</strong></div><div><small>CHECK</small><strong>CRC-16</strong></div><div><small>CONTROL</small><strong>STATE MACHINE</strong></div><div><small>STATUS</small><strong>ILLUSTRATIVE</strong></div></div></div><section class="case-section"><div class="wrap"><div class="section-index">01 / DESIGN INTENT</div><h2>Architecture &amp; Logic</h2><div class="case-two"><div class="case-info amber-line"><b>DESIGN CHALLENGE</b><h3>문제 정의</h3><p>프레임 시작과 종료 조건이 모호하면 페이로드가 잘못 묶이거나 CRC 판정이 다른 프레임에 적용될 수 있습니다.</p></div><div class="case-info green-line"><b>CONTROL STRATEGY</b><h3>설계 접근</h3><p>IDLE, HEADER, PAYLOAD, CHECK 상태를 분리하고, 프레임 종료 시점에만 CRC 결과와 오류 플래그를 확정하도록 설계합니다.</p></div></div></div></section><section class="case-section"><div class="wrap"><div class="section-index">02 / VERIFICATION PLAN</div><h2>Scenario Checks</h2><div class="case-info"><b>EXPECTED CHECKS · NOT EXECUTED RESULTS</b><h3>실제 구현 시 확인할 항목</h3><ul><li>정상 프레임에서 길이와 CRC 상태가 일치하는지 확인</li><li>페이로드 중단과 재개 시 상태기가 경계를 유지하는지 확인</li><li>CRC 불일치 프레임에만 오류 플래그가 표시되는지 확인</li></ul></div><p class="footnote">이 항목은 테스트 계획의 예시입니다. 합격·통과 판정이나 실제 시뮬레이션 결과를 의미하지 않습니다.</p></div></section><div class="wrap case-next"><div><div class="eyebrow">CONTINUE EXPLORING</div><p>다음 프로젝트 · Digital Signal Pipeline</p></div><a class="btn primary" href="#project-5">대표 템플릿 보기 →</a></div></div>
+    <div id="project5-view" class="route-view case-view" hidden>
+      <div class="route-breadcrumb"><div class="wrap crumb-inner"><a href="#home">HOME</a><span class="sep">/</span><a href="#projects">PROJECTS</a><span class="sep">/</span><span>05 · MODEL CASE STUDY</span></div></div>
+      <section class="case-hero"><div class="wrap case-hero-grid"><div><div class="eyebrow">PROJECT 05 / IDEAL FICTIONAL EXAMPLE</div><h1>Dual-Clock Telemetry Bridge</h1><p>80 MHz 센서 입력을 125 MHz AXI4-Stream으로 전달하는 가상 FPGA/SoC 보드 프로젝트입니다. 요구사항과 회로·전원 검토부터 RTL, Bring-up, 계측, 통합 시험까지 실제 수행 분야를 보여주는 형식으로 구성했습니다.</p><div class="pill-row"><span class="pill">SystemVerilog</span><span class="pill">AXI4-Stream</span><span class="pill">Dual-clock FIFO</span><span class="pill">CDC / STA</span></div><div class="disclaimer" style="margin-top:26px"><strong>FICTIONAL TEMPLATE</strong><span>모든 담당 범위, 코드, 수치, 검증 판정은 실제 프로젝트가 아닌 교체용 예시입니다. 채용 제출 전 반드시 실제 근거로 바꿔야 합니다.</span></div></div><div class="case-art" role="img" aria-label="센서 입력, 비동기 FIFO, AXI 스트림 출력의 가상 데이터 흐름"><div class="eyebrow">ACQUISITION → CDC → STREAM</div><div class="diagram-row"><span class="block">SENSOR IF<br>80 MHz</span><span class="arrow">→</span><span class="block">ASYNC FIFO<br>DATA + TLAST</span><span class="arrow">→</span><span class="block">AXIS OUT<br>125 MHz</span></div><div class="subline">FICTIONAL SYSTEM EXAMPLE · REPLACE PROJECT-SPECIFIC FACTS</div></div></div></section>
+      <div class="wrap"><div class="case-specs"><div><small>INPUT DOMAIN · EXAMPLE</small><strong>80 MHz</strong></div><div><small>OUTPUT DOMAIN · EXAMPLE</small><strong>125 MHz</strong></div><div><small>DATA WIDTH · EXAMPLE</small><strong>32 bit</strong></div><div><small>BUFFER DEPTH · EXAMPLE</small><strong>512 words</strong></div></div></div>
+      <section class="flagship-section"><div class="wrap"><div class="section-index">01 / ROLE &amp; DESIGN INTENT</div><h2>Scope &amp; Ownership Template</h2><p class="flagship-intro">실제 수행 경험 분야를 이 가상 시스템에 배치한 예시입니다. 실제 제출본에는 프로젝트별 담당 범위, 협업 경계, 공개 가능한 산출물을 정확히 구분해 적습니다.</p><div class="flagship-grid"><div class="flagship-box"><b>REQUIREMENTS TO IMPLEMENTATION</b><h3>설계 범위의 배치 예시</h3><ul><li>시스템 요구사항 분석과 FPGA/SoC 아키텍처 수립</li><li>보드 회로·부품·DC/DC·LDO 전원 시퀀스 검토</li><li>센서 입력, FIFO, AXI4-Stream 출력 RTL 통합</li><li>Vivado 분석 및 테스트벤치 기반 기능 검증</li></ul></div><div class="flagship-box"><b>BRING-UP TO CLOSEOUT</b><h3>검증 범위의 배치 예시</h3><ul><li>회로도·PCB 제작 연계와 보드 Bring-up</li><li>오실로스코프·로직 애널라이저·ILA 계측</li><li>기능·성능·인터페이스 시험과 원인 분석</li><li>설계서·검증계획서·시험성적서 형상 관리</li></ul></div></div><div class="flagship-diagram"><svg viewBox="0 0 980 245" role="img" aria-label="두 클럭 도메인 사이의 데이터 및 제어 흐름"><defs><marker id="flagArrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#54d9f5"/></marker></defs><rect width="980" height="245" fill="#05070a"/><rect x="15" y="25" width="435" height="180" rx="5" fill="#0d2637" stroke="#496b7f" stroke-dasharray="6 5"/><rect x="530" y="25" width="435" height="180" rx="5" fill="#0d2637" stroke="#496b7f" stroke-dasharray="6 5"/><text x="35" y="49" fill="#9db9c9" font-family="monospace" font-size="15">SENSOR DOMAIN / 80 MHz</text><text x="550" y="49" fill="#9db9c9" font-family="monospace" font-size="15">AXI DOMAIN / 125 MHz</text><rect x="45" y="95" width="145" height="64" fill="#0b4051" stroke="#54d9f5"/><text x="117" y="131" text-anchor="middle" fill="#e7f7fb" font-family="monospace" font-size="14">INPUT WRAPPER</text><rect x="260" y="95" width="145" height="64" fill="#0b4051" stroke="#54d9f5"/><text x="332" y="131" text-anchor="middle" fill="#e7f7fb" font-family="monospace" font-size="14">FIFO WRITE</text><rect x="575" y="95" width="145" height="64" fill="#0b4051" stroke="#54d9f5"/><text x="647" y="131" text-anchor="middle" fill="#e7f7fb" font-family="monospace" font-size="14">FIFO READ</text><rect x="790" y="95" width="145" height="64" fill="#0b4051" stroke="#54d9f5"/><text x="862" y="131" text-anchor="middle" fill="#e7f7fb" font-family="monospace" font-size="14">AXIS REGISTER</text><g fill="none" stroke="#54d9f5" stroke-width="2.5" marker-end="url(#flagArrow)"><path d="M190 127H255"/><path d="M405 127H570"/><path d="M720 127H785"/></g><text x="487" y="105" text-anchor="middle" fill="#f4be65" font-family="monospace" font-size="13">CDC</text><text x="490" y="188" text-anchor="middle" fill="#9db9c9" font-family="monospace" font-size="12">DATA + TLAST STORED TOGETHER</text></svg></div></div></section>
+      <section class="flagship-section alt"><div class="wrap"><div class="section-index">02 / HARDWARE &amp; BRING-UP</div><h2>Board to Bench</h2><p class="flagship-intro">요구사항이 보드와 실측 결과로 이어지는 과정을 보여주는 가상 구성입니다. 아래 측정 항목은 실제 수행 분야를 바탕으로 했지만, 특정 수치나 실제 보드 결과를 나타내지 않습니다.</p><div class="flagship-grid"><div class="flagship-box"><b>DESIGN REVIEW / EXAMPLE</b><h3>회로·전원·인터페이스</h3><ul><li>FPGA/SoC, 메모리, 센서 연결과 클럭·리셋 구조 검토</li><li>DC/DC·LDO 시퀀스와 전원 레일 기동 순서 점검</li><li>LVDS·AXI·SPI 등 적용 인터페이스의 신호 조건 확인</li><li>PCB 제작 전 회로도와 SI/PI·EMI/EMC, SEL/SEU 보호 고려사항 검토</li></ul></div><div class="flagship-box"><b>BRING-UP / EXAMPLE</b><h3>계측으로 원인 좁히기</h3><ul><li>전원 레일·리셋·클럭을 순서대로 확인</li><li>오실로스코프와 로직 애널라이저로 인터페이스 파형 비교</li><li>ILA와 시험 로그로 FPGA 내부·외부 신호를 대조</li><li>시험 결과, 원인, 수정 사항을 문서와 형상 이력에 연결</li></ul></div></div><div class="flagship-disclosure"><strong>실제 자료로 교체</strong> 부품·회로도, 측정 사진, 전원 시퀀스, 인터페이스 시험 결과는 공개 가능한 범위에서만 사용합니다.</div></div></section>
+      <section class="flagship-section alt"><div class="wrap"><div class="section-index">03 / ROOT CAUSE &amp; CONTROL</div><h2>Design Decision</h2><div class="flagship-grid"><div class="flagship-box"><b>RISK / EXAMPLE</b><h3>역압력과 프레임 경계</h3><p>DMA가 잠시 멈춘 동안 출력 데이터를 갱신하면 샘플이 유실될 수 있습니다. TLAST를 데이터와 별도로 다루면 마지막 워드 표시가 다음 프레임으로 밀릴 수도 있습니다.</p></div><div class="flagship-box"><b>RESPONSE / EXAMPLE</b><h3>저장 단위를 함께 유지</h3><p>데이터와 TLAST를 같은 FIFO 워드로 저장합니다. 출력 레지스터는 <span class="mono">valid &amp;&amp; !ready</span>인 동안 유지하고, 입력측에는 FIFO full 상태를 ready로 반영합니다.</p></div></div><div class="flagship-disclosure"><strong>설계 가정</strong> 아래 출력 RTL은 FWFT(first-word fall-through) FIFO를 가정한 설명용 발췌입니다. 전체 설계나 실제 검증된 IP 코드가 아닙니다.</div><div class="flagship-code-grid"><div class="code-panel"><div class="code-title">SYNTHESIZABLE RTL EXCERPT / ILLUSTRATIVE</div><pre><code>assign fifo_rd_en = (!out_valid || m_axis_tready) &amp;&amp; !fifo_empty;
+
+always_ff @(posedge m_clk or negedge m_rst_n) begin
+  if (!m_rst_n) begin
+    out_valid &lt;= 1'b0;
+    out_data  &lt;= '0;
+    out_last  &lt;= 1'b0;
+  end else if (!out_valid || m_axis_tready) begin
+    out_valid &lt;= !fifo_empty;
+    if (!fifo_empty)
+      {out_last, out_data} &lt;= fifo_dout;
+  end
+end</code></pre><p class="code-note">출력 정지 중에는 out_valid, out_data, out_last를 함께 유지합니다.</p></div><div class="code-panel"><div class="code-title">ASSERTION EXCERPT / ILLUSTRATIVE</div><pre><code>property hold_when_stalled;
+  @(posedge m_clk)
+  disable iff (!m_rst_n)
+  m_axis_tvalid &amp;&amp; !m_axis_tready
+  |=> m_axis_tvalid &amp;&amp;
+      $stable({m_axis_tdata,
+               m_axis_tlast});
+endproperty
+
+assert property (hold_when_stalled);</code></pre><p class="code-note">테스트벤치에서는 데이터·TLAST가 역압력 동안 안정적인지 확인합니다.</p></div></div></div></section>
+      <section class="flagship-section"><div class="wrap"><div class="section-index">04 / EVIDENCE CHAIN</div><h2>Verification &amp; Timing</h2><p class="flagship-intro">이상적인 경력 포트폴리오에서는 주장마다 확인 가능한 산출물이 연결됩니다. 아래 판정과 수치는 형식 예시이며 실제 툴을 실행한 결과가 아닙니다.</p><div class="panel matrix-wrap"><table class="matrix"><thead><tr><th scope="col">CHECK</th><th scope="col">EXPECTED BEHAVIOR</th><th scope="col">EXAMPLE EVIDENCE SLOT</th><th scope="col">STATUS</th></tr></thead><tbody><tr><td>REQ-01 · Backpressure</td><td>ready=0 동안 data·TLAST 유지</td><td>테스트벤치 로그 + assertion 파형</td><td>가상 예시</td></tr><tr><td>REQ-02 · FIFO boundary</td><td>full/empty 전환 시 중복·유실 없음</td><td>경계 조건 시뮬레이션 + 스코어보드</td><td>가상 예시</td></tr><tr><td>REQ-03 · Clock domain</td><td>80/125 MHz 비율 변화에도 순서 보존</td><td>CDC 리포트 + 이중 클럭 테스트</td><td>가상 예시</td></tr><tr><td>REQ-04 · Packet boundary</td><td>TLAST가 원래 워드와 함께 전달</td><td>프레임 순서 비교 결과</td><td>가상 예시</td></tr><tr><td>REQ-05 · Board integration</td><td>출력 정지 후 재개 시 프레임 복구</td><td>ILA 캡처 + 재현 절차</td><td>가상 예시</td></tr></tbody></table></div><div class="flagship-metrics"><div><small>WNS · EXAMPLE</small><strong>+0.18 ns</strong></div><div><small>TNS · EXAMPLE</small><strong>0.00 ns</strong></div><div><small>WHS · EXAMPLE</small><strong>+0.07 ns</strong></div><div><small>ORDER ERRORS · EXAMPLE</small><strong>0</strong></div></div><p class="footnote">위 숫자는 125 MHz 목표와 가상의 제약 조건을 전제로 한 레이아웃 예시입니다. 실제 값은 타깃 FPGA, 제약 파일, 합성·배치배선 결과를 함께 제시해야 의미가 있습니다.</p></div></section>
+      <section class="flagship-section alt"><div class="wrap"><div class="section-index">05 / REPLACE WITH REAL PROJECT</div><h2>Before You Publish</h2><p class="flagship-intro">실제 프로젝트로 교체할 때 아래 항목을 채우면 “설계했다”는 설명이 검토 가능한 경력 사례가 됩니다.</p><ul class="replace-list"><li>프로젝트 기간, 제품 맥락, 본인 담당 범위</li><li>요구사항과 아키텍처 결정 기록</li><li>보드 회로·부품 선정 및 전원 시퀀스 근거</li><li>공개 가능한 블록도와 인터페이스 사양</li><li>실제 RTL 발췌 및 설계 선택의 이유</li><li>테스트벤치 시나리오와 실제 로그·파형</li><li>CDC/Lint 결과와 예외 처리 근거</li><li>타깃 디바이스, XDC, WNS/TNS/WHS 리포트</li><li>오실로스코프·로직 애널라이저·ILA 측정과 재현 방법</li><li>통합 검증 계획·시험성적서·개선 이력</li><li>공동 작업 범위와 공개 승인 여부</li></ul><div class="flagship-disclosure"><strong>반드시 교체</strong> 예시 수치, 가상 판정, 설명용 코드를 실제 근거 없이 성과로 사용하지 마세요.</div><a class="btn primary" href="#projects">전체 프로젝트로 돌아가기 ↑</a></div></section>
+    </div>
+  </main>
+  <aside class="next-step" id="project1-outro" hidden><div class="wrap next-box"><div><div class="eyebrow">FROM EXAMPLE TO REAL WORK</div><h2>실제 설계 근거로 교체할 수 있는 구조</h2><p>모듈 설명, 공개 가능한 입출력 신호, 시뮬레이션 파형, 오류 분석, 타이밍 리포트를 준비하면 이 가상 사례를 실제 프로젝트 중심의 포트폴리오로 바꿀 수 있습니다.</p></div><div class="case-outro-actions"><a class="btn" href="#home">홈으로 ↑</a><a class="btn primary" href="#project-2">다음 프로젝트 →</a></div></div></aside>
+  <footer><div class="wrap foot-flex"><span>FPGA / SoC ENGINEERING · FICTIONAL PORTFOLIO DEMO</span><span>NO EXTERNAL ASSETS · SINGLE HTML FILE</span></div></footer>
+  <script>
+    (() => {
+      'use strict';
+      // The input producer holds its sample while in_ready is low. Values are illustrative 16-bit labels.
+      const stimulus = [
+        {input:'A1',valid:1,ready:1},{input:'B2',valid:1,ready:1},
+        {input:'C3',valid:1,ready:0},{input:'C3',valid:1,ready:0},
+        {input:'C3',valid:1,ready:1},{input:'D4',valid:1,ready:1},
+        {input:null,valid:0,ready:0},{input:null,valid:0,ready:1}
+      ];
+      const rows=[]; let reg=null;
+      stimulus.forEach((s,i)=>{
+        const outValid=reg!==null?1:0;
+        const inReady=(!outValid||s.ready)?1:0;
+        const accepted=!!(s.valid&&inReady);
+        const sent=!!(outValid&&s.ready);
+        const preReg=reg;
+        if(inReady) reg=s.valid?s.input:null;
+        const stalled=!!(outValid&&!s.ready);
+        rows.push({cycle:i+1,input:s.input,inValid:s.valid,inReady,outValid,outReady:s.ready,preReg,postReg:reg,accepted,sent,stalled});
+      });
+      const $=id=>document.getElementById(id);
+      const svg=$('waveform');
+      const NS='http://www.w3.org/2000/svg';
+      const make=(tag,attrs={},content='')=>{const el=document.createElementNS(NS,tag);Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,String(v)));if(content)el.textContent=content;return el};
+      const x0=235, cw=97, y0=78, gap=43;
+      const signalDefs=[['CLK','#79b6c9'],['IN_VALID','#54d9f5'],['IN_READY','#54d9f5'],['OUT_VALID','#74e6ad'],['OUT_READY','#f4be65']];
+      const selectedRect=make('rect',{x:x0,y:36,width:cw,height:339,fill:'#54d9f5',opacity:'.09',stroke:'#54d9f5','stroke-width':1});svg.appendChild(selectedRect);
+      for(let i=0;i<=8;i++){const x=x0+i*cw;svg.appendChild(make('line',{x1:x,y1:34,x2:x,y2:375,stroke:i===0?'#5b7f96':'#294258','stroke-width':i===0?1.4:1,'stroke-dasharray':i===0?'':'3 5'}));if(i<8){svg.appendChild(make('text',{x:x+cw/2,y:23,'text-anchor':'middle',fill:'#94b6c8','font-size':12,'font-family':'monospace'},`C${i+1}`));const hit=make('rect',{x,y:33,width:cw,height:342,fill:'transparent',role:'button',tabindex:'0','aria-label':`C${i+1} 선택`});hit.addEventListener('click',()=>select(i+1));hit.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(i+1)}});svg.appendChild(hit)}}
+      signalDefs.forEach(([name,color],r)=>{const base=y0+r*gap;svg.appendChild(make('text',{x:16,y:base+7,fill:'#aac1d0','font-size':12,'font-family':'monospace'},name));svg.appendChild(make('line',{x1:x0,y1:base+12,x2:x0+8*cw,y2:base+12,stroke:'#253c50'}));const vals=rows.map(d=>name==='CLK'?null:name==='IN_VALID'?d.inValid:name==='IN_READY'?d.inReady:name==='OUT_VALID'?d.outValid:d.outReady);let d='';for(let i=0;i<8;i++){const left=x0+i*cw,right=left+cw;const hi=base-7,lo=base+14;if(name==='CLK'){d+=`M${left} ${lo}H${left+cw/2}V${hi}H${right}V${lo}`;continue}const yy=vals[i]?hi:lo;if(i===0)d+=`M${left} ${yy}`;else{const prev=vals[i-1]?hi:lo;d+=`V${yy}`}d+=`H${right}`}svg.appendChild(make('path',{d,fill:'none',stroke:color,'stroke-width':2.4,'stroke-linejoin':'round'}))});
+      [['IN_DATA',d=>d.input||'—',292,'#54d9f5'],['REG POST',d=>d.postReg||'—',343,'#74e6ad']].forEach(([name,fn,y,color])=>{svg.appendChild(make('text',{x:16,y:y+5,fill:'#aac1d0','font-size':12,'font-family':'monospace'},name));rows.forEach((row,i)=>{const x=x0+i*cw;svg.appendChild(make('rect',{x:x+4,y:y-18,width:cw-8,height:29,rx:3,fill:row.stalled?'#4c3b28':'#133246',stroke:row.stalled?'#9f7743':'#315d72'}));svg.appendChild(make('text',{x:x+cw/2,y:y+2,fill:row.stalled?'#f4be65':color,'text-anchor':'middle','font-size':13,'font-family':'monospace','font-weight':700},fn(row)))})});
+      svg.appendChild(make('text',{x:16,y:382,fill:'#7693a6','font-size':10,'font-family':'monospace'},'PRE-EDGE SIGNALS · POST-EDGE REGISTER'));
+      const cycleButtons=$('cycleButtons');rows.forEach(row=>{const b=document.createElement('button');b.type='button';b.className='cycle-btn'+(row.stalled?' stalled':'');b.textContent=`C${row.cycle}`;b.setAttribute('aria-label',`${row.cycle}번 사이클${row.stalled?' 역압력':''}`);b.addEventListener('click',()=>select(row.cycle));cycleButtons.appendChild(b)});
+      let current=1,timer=null;
+      function stop(){if(timer){clearInterval(timer);timer=null}$('playBtn').textContent='▶ PLAY';$('playBtn').setAttribute('aria-label','자동 재생')}
+      function select(n,keepPlaying=false){current=Math.max(1,Math.min(8,n));if(!keepPlaying)stop();render()}
+      function render(){const d=rows[current-1];$('cycleNumber').innerHTML=`${String(current).padStart(2,'0')}<span> / 08</span>`;$('cycleTime').textContent=`t = ${(current-1)*10}–${current*10} ns`;$('cycleLabel').textContent=`C${current}`;$('cycleSlider').value=String(current);$('waveSelected').textContent=`SELECTED C${current}`;selectedRect.setAttribute('x',String(x0+(current-1)*cw));const badge=$('statusBadge');badge.className='status-badge '+(d.stalled?'stall':'flow');badge.textContent=d.stalled?'STALL':'FLOW';let message;if(d.stalled)message=`C${current}: 출력 수신이 중단되어 ${d.preReg}를 유지합니다. 입력 ${d.input}은 수락되지 않고 대기합니다.`;else if(d.sent&&d.accepted)message=`C${current}: ${d.preReg}를 출력으로 전송하면서 ${d.input}을 같은 에지에서 수락합니다.`;else if(d.sent)message=`C${current}: ${d.preReg}를 전송하고 레지스터를 비웁니다.`;else if(d.accepted)message=`C${current}: ${d.input}을 수락해 레지스터에 저장합니다.`;else message=`C${current}: 전송 없이 레지스터 상태를 유지합니다.`;const banner=$('stateBanner');banner.className='state-banner'+(d.stalled?' stall':'');banner.textContent=message;$('inputData').textContent=d.input||'—';$('inputCaption').textContent=d.accepted?'수락':d.input?'대기 중':'입력 없음';$('registerData').textContent=d.postReg||'EMPTY';$('registerCaption').textContent=d.stalled?'출력 재개까지 유지':d.postReg?'에지 이후 저장값':'에지 이후 비어 있음';$('outputData').textContent=d.preReg||'—';$('outputCaption').textContent=d.sent?'전송 완료':d.preReg?'수신 대기':'전송 없음';$('inputBox').classList.toggle('focus',d.accepted);$('registerBox').classList.toggle('hold',d.stalled);$('outputBox').classList.toggle('focus',d.sent);$('inputArrow').classList.toggle('disabled',!d.accepted);$('outputArrow').classList.toggle('disabled',!d.sent);[['inValid',d.inValid],['inReady',d.inReady],['outValid',d.outValid],['outReady',d.outReady]].forEach(([id,v])=>{$(id).textContent=String(v);$(id).style.color=v?'var(--green)':'var(--muted)'});$('eventLine').innerHTML='<strong>EDGE EVENT</strong> '+(d.stalled?`${d.preReg} 유지 · ${d.input} 대기`:d.sent&&d.accepted?`${d.preReg} 전송 · ${d.input} 수락`:d.sent?`${d.preReg} 전송 · 레지스터 비움`:d.accepted?`${d.input} 수락 · 레지스터에 저장`:'상태 유지');$('prevBtn').disabled=current===1;$('nextBtn').disabled=current===8;Array.from(cycleButtons.children).forEach((b,i)=>{b.classList.toggle('active',i===current-1);b.setAttribute('aria-current',i===current-1?'step':'false')})}
+      $('cycleSlider').addEventListener('input',e=>select(Number(e.target.value)));
+      $('prevBtn').addEventListener('click',()=>select(current-1));$('nextBtn').addEventListener('click',()=>select(current+1));
+      $('playBtn').addEventListener('click',()=>{if(timer){stop();return}if(current===8)current=0;$('playBtn').textContent='Ⅱ PAUSE';$('playBtn').setAttribute('aria-label','자동 재생 일시정지');timer=setInterval(()=>{if(current>=8){stop();return}select(current+1,true);if(current===8)stop()},800)});
+      render();
+    })();
+  </script>
+
+  <script>
+    (() => {
+      'use strict';
+      const routeIds=['home','project1','project2','project3','project4','project5'];
+      const caseAnchors=new Set(['top','architecture','timing','simulator','debugging','verification']);
+      function routeFromHash(hash){
+        const slug=(hash||'').replace(/^#/,'');
+        if(slug==='project-1'||caseAnchors.has(slug))return 'project1';
+        for(let n=2;n<=5;n++)if(slug===`project-${n}`)return `project${n}`;
+        return 'home';
+      }
+      function updateRoute(){
+        const slug=location.hash.slice(1),route=routeFromHash(location.hash);
+        routeIds.forEach(id=>{document.getElementById(id+'-view').hidden=id!==route});
+        document.getElementById('project1-outro').hidden=route!=='project1';
+        const labels={home:slug==='about'?'PROFILE':'PORTFOLIO',project1:'CASE 01',project2:'CASE 02',project3:'CASE 03',project4:'CASE 04',project5:'MODEL CASE'};
+        document.getElementById('routeStatus').innerHTML='<i class="dot" aria-hidden="true"></i> '+labels[route];
+        document.querySelectorAll('[data-nav]').forEach(a=>{
+          const active=route==='home'?a.dataset.nav===((slug==='about'||slug==='history')?'about':slug==='projects'?'projects':'home'):a.dataset.nav==='projects';
+          if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+        });
+        const titles={home:slug==='about'?'About · Engineering Portfolio':'Engineering Portfolio',project1:'Digital Signal Pipeline',project2:'Multi-Channel Sensor Capture',project3:'AXI-Stream DMA Bridge',project4:'Telemetry Packet Controller',project5:'Dual-Clock Telemetry Bridge'};
+        document.title=titles[route]+' — FPGA / SoC Engineering';
+        requestAnimationFrame(()=>{
+          const target=(slug==='projects'||slug==='about'||slug==='history'||caseAnchors.has(slug))?document.getElementById(slug):null;
+          if(target)target.scrollIntoView({block:'start'});else window.scrollTo(0,0);
+        });
+      }
+      window.addEventListener('hashchange',updateRoute);
+      updateRoute();
+    })();
+  </script>
+  <script>
+    // entrance: staggered reveal per section; content stays visible if script or IntersectionObserver is missing
+    (()=>{if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+      document.documentElement.classList.add('js-reveal');
+      const items=document.querySelectorAll('h2,.section-top p,.capability,.history-list li,.project-card,.panel,.timing-card,.stat,.case-specs div,.case-info,.summary-metrics div');
+      const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+      items.forEach(el=>{const sib=[...el.parentElement.children].indexOf(el);el.style.transitionDelay=(Math.min(sib,5)*75)+'ms';el.classList.add('reveal');io.observe(el)});
+      addEventListener('hashchange',()=>requestAnimationFrame(()=>items.forEach(el=>{if(el.getBoundingClientRect().top<innerHeight)el.classList.add('in')})));
+    })();
+  </script>
+  <script>
+    (()=>{
+      const root=document.documentElement,button=document.getElementById('themeToggle');
+      const icon=document.getElementById('themeIcon'),label=document.getElementById('themeText');
+      function sync(){const light=root.classList.contains('theme-light');button.setAttribute('aria-checked',String(light));icon.textContent=light?'☾':'☀';label.textContent=light?'DARK MODE':'LIGHT MODE';button.title=light?'다크 모드로 전환':'라이트 모드로 전환'}
+      button.addEventListener('click',()=>{const light=root.classList.toggle('theme-light');try{localStorage.setItem('fpga-portfolio-theme',light?'light':'dark')}catch(_){}sync()});
+      sync();
+    })();
+  </script>
+</body>
+</html>
